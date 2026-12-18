@@ -156,7 +156,7 @@ export default function Catalog({ drinks, ingredients, glasses, initial }) {
       <div className="heading">
         <h1 tabIndex={-1}>Коктейли</h1>
         <button ref={pantryButton} className="primary" onClick={() => setOpen(true)}>
-          <img src="/icons/basket.svg" width="22" height="22" alt="" />
+          <img src="/icons/martini.svg" width="22" height="22" alt="" />
           Что есть дома?
         </button>
       </div>

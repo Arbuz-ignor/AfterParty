@@ -74,7 +74,7 @@ npm start
 
 ## Оформление
 
-Заголовки, названия на карточках, описания и элементы управления набраны шрифтом Lora. Для логотипа используется Cormorant Garamond, для оригинальных названий коктейлей — его курсив. Оба шрифта входят в сборку через Fontsource и загружаются с самого сайта. Иконки лежат в `public/icons` и подключаются как обычные изображения. Контурные вишни в шапке нарисованы для After Party. Значок сайта в `app/icon.svg` взят из [Microsoft Fluent Emoji Flat](https://github.com/microsoft/fluentui-emoji) через пакет `@iconify-json/fluent-emoji-flat`. Для кнопок использован набор [Phosphor Regular](https://github.com/phosphor-icons/core). Цвета SVG подобраны под палитру сайта. Обе лицензии MIT приложены рядом с файлами.
+Заголовки, названия на карточках, описания и элементы управления набраны шрифтом Lora. Для логотипа используется Cormorant Garamond, для оригинальных названий коктейлей — его курсив. Оба шрифта входят в сборку через Fontsource и загружаются с самого сайта. Иконки лежат в `public/icons` и подключаются как обычные изображения. Вишни в шапке и бокал на кнопке «Что есть дома?» взяты из [Lucide](https://lucide.dev/) по лицензии ISC. Толщина линий изменена на 1,8. Значок сайта в `app/icon.svg` взят из [Microsoft Fluent Emoji Flat](https://github.com/microsoft/fluentui-emoji) через пакет `@iconify-json/fluent-emoji-flat`. Для остальных кнопок использован набор [Phosphor Regular](https://github.com/phosphor-icons/core). Цвета SVG подобраны под палитру сайта. Лицензии MIT и ISC приложены рядом с файлами.
 
 ## Хранение данных
 

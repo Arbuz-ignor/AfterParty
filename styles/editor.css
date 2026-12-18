@@ -109,25 +109,6 @@ fieldset button {
 .login h1 {
   font-size: clamp(2.125rem, 1.75rem + 1vw, 2.75rem);
 }
-.passwordField {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 4px 12px;
-}
-.passwordField button {
-  min-height: 44px;
-  font-size: 0.9375rem;
-  color: var(--muted);
-}
-.passwordField button:hover {
-  color: var(--cherry);
-}
-.passwordField input {
-  order: 1;
-  flex: 1 0 100%;
-}
 .login [role="alert"],
 .delete {
   color: var(--cherry);

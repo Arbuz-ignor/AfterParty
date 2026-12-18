@@ -2,7 +2,7 @@ import "@fontsource-variable/lora"
 import "@fontsource-variable/cormorant-garamond"
 import "@fontsource-variable/cormorant-garamond/wght-italic.css"
 import "./style.css"
-import { Header } from "../components/Header"
+import { EditorLink, Header } from "../components/Header"
 export const metadata = {
   title: { default: "After Party", template: "%s | After Party" },
   description: "Рецепты коктейлей и подбор по ингредиентам",
@@ -24,6 +24,7 @@ export default function Layout({ children }) {
           <div>
             Данные <a href="https://www.wikidata.org/">Wikidata</a>
           </div>
+          <EditorLink />
         </footer>
       </body>
     </html>

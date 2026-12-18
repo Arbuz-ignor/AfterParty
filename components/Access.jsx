@@ -3,7 +3,6 @@ import { useState } from "react"
 
 export function Login() {
   const [error, setError] = useState("")
-  const [visible, setVisible] = useState(false)
   const [pending, setPending] = useState(false)
   async function login(event) {
     event.preventDefault()
@@ -26,27 +25,19 @@ export function Login() {
   return (
     <form className="login fields" onSubmit={login}>
       <h1>Бэкофис</h1>
-      <div className="passwordField">
-        <label htmlFor="password">Пароль редактора</label>
+      <label>
+        Пароль редактора
         <input
           id="password"
           required
           name="password"
-          type={visible ? "text" : "password"}
+          type="password"
           autoComplete="current-password"
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? "loginError" : undefined}
           onChange={() => setError("")}
         />
-        <button
-          type="button"
-          aria-controls="password"
-          aria-label={visible ? "Скрыть пароль" : "Показать пароль"}
-          onClick={() => setVisible(!visible)}
-        >
-          {visible ? "Скрыть" : "Показать"}
-        </button>
-      </div>
+      </label>
       {error && <p id="loginError" role="alert">{error}</p>}
       <button className="primary" disabled={pending}>
         {pending ? "Входим…" : "Войти"}

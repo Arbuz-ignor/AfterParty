@@ -21,10 +21,12 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <a className="editLink" href={path === "/admin" ? "/" : "/admin"}>
-          {path === "/admin" ? "На сайт" : "Бэкофис"}
-        </a>
       </div>
     </header>
   )
+}
+
+export function EditorLink() {
+  const inAdmin = usePathname() === "/admin"
+  return <a href={inAdmin ? "/" : "/admin"}>{inAdmin ? "На сайт" : "Для редакторов"}</a>
 }
