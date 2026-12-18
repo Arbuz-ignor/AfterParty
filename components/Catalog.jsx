@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
 import { filterSuffix, matchRecipes, paginate, tone } from "../lib/catalog.mjs"
+import Pantry from "./Pantry"
 import { SearchBox } from "./SearchBox"
 import { Photo } from "./Photo"
 
@@ -66,6 +67,7 @@ export default function Catalog({ drinks, ingredients, glasses, initial }) {
   const [selected, setSelected] = useState(() =>
     initial.selected.filter((id) => ingredients.some((item) => item.id === id)),
   )
+  const [open, setOpen] = useState(false)
   const [ingredientId, setIngredientId] = useState(initial.ingredient)
   const [glassId, setGlassId] = useState(initial.glass)
   const summary = useRef(null)
@@ -101,6 +103,19 @@ export default function Catalog({ drinks, ingredients, glasses, initial }) {
   useEffect(() => {
     if (location.search !== suffix) history.replaceState(history.state, "", "/" + suffix)
   }, [suffix])
+
+  function finishPantry(ids) {
+    setOpen(false)
+    if (ids) choose(ids)
+    requestAnimationFrame(() => {
+      if (ids?.length) {
+        summary.current?.focus({ preventScroll: true })
+        summary.current?.scrollIntoView({ block: "nearest" })
+      } else {
+        pantryButton.current?.focus()
+      }
+    })
+  }
 
   function changePage(number) {
     setRequested(number)
@@ -140,6 +155,10 @@ export default function Catalog({ drinks, ingredients, glasses, initial }) {
     <>
       <div className="heading">
         <h1 tabIndex={-1}>Коктейли</h1>
+        <button ref={pantryButton} className="primary" onClick={() => setOpen(true)}>
+          <img src="/icons/basket.svg" width="22" height="22" alt="" />
+          Что есть дома?
+        </button>
       </div>
       <div className="tools catalogTools">
         <div className="tabs">
@@ -248,6 +267,13 @@ export default function Catalog({ drinks, ingredients, glasses, initial }) {
             </button>
           ))}
         </div>
+      )}
+      {open && (
+        <Pantry
+          ingredients={ingredients}
+          selected={selected}
+          close={finishPantry}
+        />
       )}
     </>
   )

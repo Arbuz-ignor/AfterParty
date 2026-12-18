@@ -1,0 +1,156 @@
+dialog {
+  background: var(--paper);
+  color: inherit;
+  border: 0;
+  border-radius: var(--radius);
+  width: min(565px, 94%);
+  padding: 0;
+  max-height: 92dvh;
+  overflow: hidden;
+}
+dialog::backdrop {
+  background: var(--scrim);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.panel {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-height: 90dvh;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.panel > :not(.choices, .fields) {
+  flex-shrink: 0;
+}
+.panel .bottom button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.panel .search {
+  width: 100%;
+  min-height: 44px;
+}
+.choices,
+.fields {
+  overflow: auto;
+  min-height: 0;
+  padding-right: 6px;
+}
+dialog:has(.choices) {
+  margin-top: max(4dvh, (100dvh - 660px) / 2);
+}
+.choices {
+  --row: 48px;
+  min-height: min(7rem, 28dvh);
+  grid-template-columns: minmax(0, 1fr);
+  --gap: 4px;
+  --visible: 5.7;
+  max-height: calc((var(--row) + var(--gap)) * var(--visible) - var(--gap));
+  align-content: start;
+  scroll-padding: 4px;
+  display: grid;
+  gap: var(--gap);
+  scrollbar-gutter: stable;
+}
+.choices button {
+  text-align: left;
+  overflow-wrap: anywhere;
+  width: 100%;
+  padding: 10px 16px;
+  min-height: var(--row);
+  border-radius: var(--small-radius);
+  justify-content: space-between;
+  font-size: 1rem;
+}
+.choices button:focus-visible {
+  outline-offset: -2px;
+}
+.choices button:hover {
+  background: var(--hover);
+}
+.choices [aria-pressed="true"],
+.choices [aria-pressed="true"]:hover {
+  background: var(--ink);
+  color: var(--paper);
+  outline-color: var(--paper);
+}
+.chosen {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.chosen summary {
+  cursor: pointer;
+  letter-spacing: var(--label-spacing);
+  font-weight: 600;
+  padding-block: 8px;
+}
+.chosen p {
+  max-height: 10dvh;
+  overflow: auto;
+}
+.bottom > button {
+  min-height: 44px;
+}
+.bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  font-size: 0.9375rem;
+}
+.chips {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.chips button {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 8px 12px;
+  min-height: 44px;
+  max-width: 100%;
+  border-radius: var(--small-radius);
+  overflow-wrap: anywhere;
+}
+.chips button:not(.clear):hover {
+  background: var(--muted);
+}
+.chips .clear {
+  background: none;
+  color: var(--ink);
+}
+
+.panel p {
+  font-size: 1rem;
+  color: var(--muted);
+}
+.panel .row button[aria-label="Закрыть"]:focus-visible,
+.search button:focus-visible {
+  outline-offset: -3px;
+}
+@media (max-height: 730px) {
+  .choices {
+    --visible: 3.7;
+  }
+}
+@media (max-height: 600px) {
+  .panel:has(.choices) {
+    padding: 14px 18px;
+    gap: 8px;
+  }
+  .panel:has(.choices) .bottom {
+    padding-top: 8px;
+  }
+  .choices {
+    --visible: 2;
+    min-height: var(--row);
+  }
+}

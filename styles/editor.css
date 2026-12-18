@@ -1,0 +1,197 @@
+.adminList > div {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.adminList > div:first-child {
+  border-top: 0;
+}
+.tools + .adminList {
+  margin-top: -14px;
+}
+.adminList button:first-child {
+  margin-right: auto;
+  gap: 14px;
+  font-size: 1.125rem;
+  text-align: left;
+}
+.adminList button:last-child {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.saved {
+  margin-bottom: 24px;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.saved a {
+  display: inline-block;
+  margin-inline-start: 12px;
+}
+.editor {
+  width: min(650px, 95%);
+}
+.fields {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 16px;
+  padding: 5px 6px;
+}
+.fields label,
+legend {
+  font-size: 1rem;
+  letter-spacing: var(--label-spacing);
+  font-weight: 700;
+  display: grid;
+  gap: 6px;
+}
+.fields input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--field-border);
+  border-radius: var(--control-radius);
+  background: var(--field);
+  font: 400 1rem/1.45 var(--body);
+  letter-spacing: 0.005em;
+}
+textarea {
+  resize: vertical;
+}
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+fieldset button {
+  font-size: 1rem;
+  color: var(--ink);
+}
+.ingredientRow,
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.ingredientRow {
+  grid-template-columns: 1.4fr 1fr 44px;
+  margin: 8px 0;
+}
+
+.adminList .photo {
+  width: 50px;
+  flex-shrink: 0;
+  border-radius: var(--small-radius);
+}
+.adminList a {
+  gap: 5px;
+  font-size: 1rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.adminList a:hover {
+  color: var(--ink);
+}
+.adminList button:last-child {
+  flex-shrink: 0;
+}
+
+.login {
+  max-width: 430px;
+  margin: clamp(50px, 10vh, 120px) auto;
+  gap: 20px;
+}
+.login h1 {
+  font-size: clamp(2.125rem, 1.75rem + 1vw, 2.75rem);
+}
+.passwordField {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+.passwordField button {
+  min-height: 44px;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+.passwordField button:hover {
+  color: var(--cherry);
+}
+.passwordField input {
+  order: 1;
+  flex: 1 0 100%;
+}
+.login [role="alert"],
+.delete {
+  color: var(--cherry);
+}
+.logout {
+  margin-left: auto;
+  margin-right: 14px;
+  font-size: 1rem;
+}
+.editor .bottom {
+  justify-content: flex-end;
+  gap: 24px;
+}
+.delete {
+  margin-right: auto;
+}
+.refresh {
+  font-weight: 680;
+  padding: 6px 12px;
+  background: var(--hover);
+  border-radius: var(--control-radius);
+}
+.adminList button:hover,
+.logout:hover,
+.delete:hover,
+fieldset button:enabled:hover,
+.chips .clear:hover,
+.bottom button:not(.primary):hover,
+.saved a,
+.adminList a:hover {
+  color: var(--cherry);
+}
+.adminList a,
+.adminList button,
+.ingredientRow button,
+fieldset > button,
+.logout {
+  min-height: 44px;
+  min-width: 44px;
+}
+.adminList a {
+  justify-content: center;
+}
+.adminList a img {
+  display: none;
+}
+.adminList a:hover,
+.adminList button:last-child:hover,
+.ingredientRow button:enabled:hover {
+  background: var(--hover);
+  border-radius: var(--small-radius);
+}
+.editor .fields {
+  min-height: min(10rem, 38dvh);
+}
+.panel .alert {
+  color: var(--cherry);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  font-weight: 600;
+}
+.panel .requiredNote {
+  font-size: 0.9375rem;
+}
+.editor .fields [aria-invalid="true"] {
+  border: 2px solid var(--cherry);
+}

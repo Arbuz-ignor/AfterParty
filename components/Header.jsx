@@ -21,6 +21,9 @@ export function Header() {
             </a>
           ))}
         </nav>
+        <a className="editLink" href={path === "/admin" ? "/" : "/admin"}>
+          {path === "/admin" ? "На сайт" : "Бэкофис"}
+        </a>
       </div>
     </header>
   )
