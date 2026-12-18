@@ -1,0 +1,136 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: 28px var(--grid-gap);
+}
+.catalogTools .search {
+  width: max(276px, calc((100% + var(--grid-gap)) / var(--columns) - var(--grid-gap)));
+}
+.card {
+  scroll-margin-top: 24px;
+  background: var(--tone);
+  overflow: hidden;
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.card:hover {
+  color: var(--ink);
+}
+.card,
+.glassList a {
+  transition: filter 180ms ease;
+}
+@media (hover: hover) {
+  .card:hover,
+  .glassList a:hover {
+    filter: brightness(0.92) saturate(0.96);
+  }
+}
+.photo {
+  aspect-ratio: 1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--tone, var(--photo-base));
+}
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card .photo {
+  aspect-ratio: 1.09;
+}
+.photo .placeholder {
+  width: min(44%, 44px);
+  height: min(44%, 44px);
+  opacity: 0.65;
+  margin: auto;
+  object-fit: contain;
+}
+.caption {
+  padding: 20px;
+}
+.caption h2 {
+  font-size: clamp(1.375rem, 1rem + 0.6vw, 1.625rem);
+  line-height: 1.22;
+  margin-bottom: 10px;
+}
+.caption p {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.resultCount {
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+  color: var(--muted);
+}
+.matchSummary {
+  margin-bottom: 16px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.ready,
+.missing {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 0.9375rem;
+  letter-spacing: var(--label-spacing);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ready {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+}
+.ready img {
+  background: var(--paper);
+  filter: invert(1);
+  border-radius: var(--small-radius);
+  padding: 2px;
+}
+.missing {
+  font-weight: 600;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 42px;
+}
+.pagination a,
+.pagination button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  border-radius: var(--control-radius);
+}
+.pagination a:hover,
+.pagination button:hover {
+  background: var(--hover);
+  color: var(--ink);
+}
+.pagination [aria-current],
+.pagination [aria-current]:hover {
+  background: var(--ink);
+  color: var(--paper);
+}

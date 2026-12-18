@@ -1,0 +1,230 @@
+.back {
+  width: fit-content;
+  margin: 36px 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  padding: 9px 18px;
+  border: 1px solid currentColor;
+  border-radius: var(--control-radius);
+  letter-spacing: var(--label-spacing);
+}
+.back:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.recipe {
+  margin-top: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  grid-template-areas: "portrait intro" "portrait method" "history method";
+  column-gap: 6%;
+  grid-template-rows: auto auto 1fr;
+}
+.portrait {
+  grid-area: portrait;
+  align-self: start;
+}
+.portrait .photo {
+  aspect-ratio: 1.13;
+  border-radius: var(--radius);
+}
+.intro {
+  grid-area: intro;
+  align-self: start;
+}
+.recipe h1 {
+  font-size: clamp(2rem, 1.25rem + 2.4vw, 3.5rem);
+}
+.recipe p {
+  max-width: 65ch;
+  white-space: pre-line;
+  line-height: 1.65;
+}
+.method p,
+.story p,
+.measure {
+  font-size: 1.0625rem;
+}
+.recipe .summary {
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  margin: 18px 0;
+}
+.facts {
+  gap: 12px 20px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+.facts > * {
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: var(--label-spacing);
+}
+.facts > span {
+  padding: 6px 16px;
+  border-radius: var(--small-radius);
+  background: var(--tone, var(--hover));
+}
+.facts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.measure .ingredientName {
+  font-weight: 600;
+}
+.facts a:hover,
+.measure:hover .ingredientName,
+.credits a:hover {
+  color: var(--cherry);
+}
+.measure small {
+  display: block;
+  font-size: 0.875rem;
+  letter-spacing: var(--label-spacing);
+  font-weight: 600;
+  color: var(--cherry);
+}
+.credits a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.recipe h2 {
+  font-size: 1.625rem;
+  margin-bottom: 14px;
+}
+.method {
+  grid-area: method;
+  align-self: start;
+}
+.method h2 {
+  margin-top: 32px;
+}
+.measure {
+  padding: 11px 0;
+  overflow-wrap: anywhere;
+}
+.measure + .measure {
+  border-top: 1px solid var(--line);
+}
+.measure span:last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--muted);
+}
+.background {
+  grid-area: history;
+  align-self: start;
+}
+.story {
+  background: var(--tone);
+  margin-top: 16px;
+  padding: 30px 34px 32px;
+  border-radius: var(--radius);
+}
+.origin {
+  margin-top: 12px;
+  font-weight: 580;
+  overflow-wrap: anywhere;
+}
+.recipe .original {
+  margin-top: 6px;
+  font: italic 600 clamp(1.375rem, 1rem + 0.8vw, 1.75rem)/1.2 var(--display);
+  letter-spacing: 0.012em;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+}
+.credits {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+.credits summary {
+  cursor: pointer;
+  width: fit-content;
+  list-style: none;
+  color: var(--ink);
+  font-weight: 600;
+}
+.credits summary::-webkit-details-marker {
+  display: none;
+}
+.credits[open] summary span:first-child,
+.credits:not([open]) summary span:last-child {
+  display: none;
+}
+.credits > a,
+.credits > span {
+  display: block;
+}
+.directory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 4%;
+  margin-top: 28px;
+}
+.resultCount + .directory {
+  margin-top: 0;
+}
+.directory a {
+  min-height: 48px;
+  padding: 13px 0;
+}
+.directory:not(.glassList) > a:nth-child(n + 4) {
+  border-top: 1px solid var(--line);
+}
+.directory h2 {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+.directory a:hover h2,
+.directory a:focus-visible h2 {
+  color: var(--cherry);
+}
+.directory p {
+  font-size: 1rem;
+  margin-top: 7px;
+}
+.glassList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+.glassList a {
+  border: 0;
+  display: grid;
+  grid-template-columns: 34% minmax(0, 1fr);
+  align-items: center;
+  padding: 0;
+  background: var(--rose);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.glassList a:hover {
+  color: var(--ink);
+}
+.glassList a:hover h2 {
+  color: var(--ink);
+}
+.glassList a:nth-child(4n + 2) {
+  background: var(--butter);
+}
+.glassList a:nth-child(4n + 3) {
+  background: var(--lilac);
+}
+.glassList a:nth-child(4n + 4) {
+  background: var(--mint);
+}
+.glassList .photo {
+  width: 100%;
+  border-radius: var(--small-radius);
+}
+.glassList a > div:last-child {
+  padding: 20px;
+}
+.glassList h2 {
+  font-size: 1.5rem;
+}
